@@ -1,0 +1,55 @@
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">DEVOPS PORTFOLIO APPLICATION</div>
+    <h1>Task Manager</h1>
+    <p>A full-stack Angular, Node.js and MongoDB application.</p>
+    <div class="stats">
+      <div class="stat"><strong>{{ tasks.length }}</strong><span>Total tasks</span></div>
+      <div class="stat"><strong>{{ completedCount }}</strong><span>Completed</span></div>
+      <div class="stat"><strong>{{ tasks.length - completedCount }}</strong><span>Remaining</span></div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>Add a task</h2>
+    <form (ngSubmit)="addTask()" class="add-form">
+      <input
+        name="newTitle"
+        [(ngModel)]="newTitle"
+        maxlength="120"
+        placeholder="What needs to get done?"
+        aria-label="New task title"
+        required>
+      <button type="submit" [disabled]="!newTitle.trim() || saving">
+        {{ saving ? 'Adding…' : 'Add task' }}
+      </button>
+    </form>
+    <p class="error" role="alert" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="list-heading">
+      <h2>Your tasks</h2>
+      <button class="quiet" type="button" (click)="loadTasks()">Refresh</button>
+    </div>
+
+    <p class="muted" *ngIf="loading">Loading tasks…</p>
+    <p class="muted" *ngIf="!loading && tasks.length === 0">No tasks yet. Add your first task above.</p>
+
+    <ul class="task-list" *ngIf="tasks.length > 0">
+      <li *ngFor="let task of tasks" [class.done]="task.completed">
+        <label class="task-label">
+          <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task)">
+          <span>{{ task.title }}</span>
+        </label>
+        <button class="delete" type="button" (click)="deleteTask(task)" [attr.aria-label]="'Delete ' + task.title">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    Angular UI · Express REST API · MongoDB · Docker · Jenkins · Kubernetes
+  </footer>
+</main>

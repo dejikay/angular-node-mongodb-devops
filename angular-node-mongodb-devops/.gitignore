@@ -1,0 +1,15 @@
+node_modules/
+**/node_modules/
+dist/
+coverage/
+.angular/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/
+kubeconfig
+*.pem
+*.key

@@ -1,0 +1,11 @@
+.git
+.github
+**/node_modules
+**/dist
+**/coverage
+.angular
+.env
+.env.*
+*.log
+README.md
+k8s
